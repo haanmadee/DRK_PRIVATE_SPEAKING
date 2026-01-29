@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #821131;
+    --sand: #fdfbf7;
+    --text: #2c2c2c;
+    --font-head: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+  }
+
+  body {
+    margin: 0; padding: 0;
+    background-color: #f4f4f4;
+    font-family: var(--font-body);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 480px; margin: 0 auto;
+    background: var(--sand);
+    padding-bottom: 50px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden; /* Penting buat slider */
+  }
+
+  /* HEADER */
+  .private-header {
+    padding: 50px 30px 20px;
+    text-align: center;
+    background: radial-gradient(circle at center, #fff0f3, var(--sand));
+  }
+
+  .session-tag {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: #999; display: block; margin-bottom: 10px;
+  }
+
+  .title-main {
+    font-family: var(--font-head); font-size: 40px; line-height: 1;
+    color: var(--primary); margin: 0; font-weight: 700;
+  }
+  
+  .title-sub {
+    font-family: var(--font-head); font-size: 24px; font-style: italic;
+    color: var(--text); font-weight: 400;
+  }
+
+  /* TICKET INFO BOX */
+  .ticket-info {
+    margin: 20px auto;
+    width: 80%;
+    border: 1px solid var(--primary);
+    padding: 15px;
+    text-align: center;
+    position: relative;
+  }
+  
+  .ticket-info::before, .ticket-info::after {
+    content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 20px; background: var(--sand);
+    border: 1px solid var(--primary); border-radius: 20px;
+  }
+  .ticket-info::before { left: -6px; border-right: none; }
+  .ticket-info::after { right: -6px; border-left: none; }
+
+  .price-tag {
+    font-family: var(--font-head); font-size: 28px; color: var(--primary);
+    font-weight: 700; margin: 5px 0;
+  }
+  
+  .meta-detail {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    color: #666; display: flex; justify-content: center; gap: 15px;
+  }
+
+  /* INTRO TEXT */
+  .narrative-box { padding: 20px 35px; text-align: center; }
+  .narrative-text { font-size: 13px; color: #555; line-height: 1.7; }
+
+  /* GRID LEARNING */
+  .learning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 10px 25px;
+  }
+
+  .grid-item {
+    background: #fff;
+    padding: 20px 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+  }
+
+  .grid-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+  .grid-title {
+    font-family: var(--font-head); font-size: 16px; 
+    color: var(--primary); margin-bottom: 5px; font-weight: 600;
+  }
+  .grid-desc { font-size: 10px; color: #777; line-height: 1.4; }
+
+  /* --- MINIMALIST SLIDER --- */
+  .mini-slider-wrap {
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px dashed #ddd;
+    border-bottom: 1px dashed #ddd;
+    background: #fff;
+  }
+
+  .mini-slider-title {
+    text-align: center; font-family: var(--font-head);
+    font-size: 14px; font-style: italic; color: var(--primary);
+    margin-bottom: 15px;
+  }
+
+  .mini-track {
+    display: flex;
+    width: max-content;
+    animation: scrollMini 25s linear infinite;
+  }
+  
+  /* Pause on Hover/Touch */
+  .mini-track:hover, .mini-track:active { animation-play-state: paused; }
+
+  @keyframes scrollMini {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .mini-card {
+    width: 200px; /* Ukuran kecil */
+    background: #fdfdfd;
+    padding: 15px;
+    margin-right: 15px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.5;
+    flex-shrink: 0;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.03);
+  }
+  
+  .mini-name {
+    margin-top: 8px; font-weight: 600; font-size: 10px;
+    color: var(--primary); text-transform: uppercase;
+    text-align: right; letter-spacing: 1px;
+  }
+
+  /* STICKY NOTE */
+  .sticky-note {
+    background: #fff8e1;
+    width: 75%;
+    margin: 30px auto;
+    padding: 20px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+    position: relative;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  
+  .pin {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 15px; height: 15px; background: var(--primary);
+    border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .note-title {
+    font-size: 12px; font-weight: bold; text-transform: uppercase;
+    color: var(--text); border-bottom: 1px dashed #ccc; padding-bottom: 5px; margin-bottom: 10px;
+  }
+  
+  .note-body { font-size: 11px; color: #444; line-height: 1.5; }
+
+  /* FOOTER */
+  .footer-simple {
+    text-align: center; margin-top: 20px;
+    font-family: var(--font-head); font-style: italic; color: var(--primary);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="private-header">
+    <span class="session-tag">1-on-1 Session</span>
+    <h1 class="title-main">Private</h1>
+    <h2 class="title-sub">Speaking Class</h2>
+  </header>
+
+  <div class="ticket-info">
+    <div class="meta-detail">
+      <span>Online Zoom</span> • <span>60 Menit</span>
+    </div>
+    <div class="price-tag">IDR 195K</div>
+    <div style="font-size: 10px; color: #999;">/ per sesi</div>
+  </div>
+
+  <div class="narrative-box">
+    <p class="narrative-text">
+      Butuh teman diskusi yang jujur buat koreksi cara ngomong kamu? Atau mau simulasi presentasi tapi malu kalau rame-rame? <br><br>
+      Yuk, ngobrol empat mata sama aku! Di sini ruangannya aman banget buat Nona belajar, salah, dan bertumbuh. Kita fokus bedah potensi suara dan gaya bicara kamu biar makin "hidup".
+    </p>
+  </div>
+
+  <div class="learning-grid">
+    <div class="grid-item">
+      <span class="grid-icon">🧘‍♀️</span>
+      <div class="grid-title">Tenang & Pede</div>
+      <div class="grid-desc">Hilangkan grogi, bicara lebih rileks dan tertata.</div>
+    </div>
+    <div class="grid-item">
+      <span class="grid-icon">🎼</span>
+      <div class="grid-title">Olah Intonasi</div>
+      <div class="grid-desc">Mainkan nada bicara biar nggak datar & ngebosenin.</div>
+    </div>
+    <div class="grid-item">
+      <span class="grid-icon">✨</span>
+      <div class="grid-title">Teknik Opening</div>
+      <div class="grid-desc">Cara buka & tutup obrolan yang nyaman & berkesan.</div>
+    </div>
+    <div class="grid-item">
+      <span class="grid-icon">💃</span>
+      <div class="grid-title">Gesture & Ekspresi</div>
+      <div class="grid-desc">Bahasa tubuh yang bikin personal branding makin kuat.</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <span style="background:#e0f7fa; color:#006064; padding:5px 15px; border-radius:20px; font-size:10px; font-weight:600; font-family:var(--font-body);">
+      + Free Access: Komunitas MC 💬
+    </span>
+  </div>
+
+  <div class="mini-slider-wrap">
+    <div class="mini-slider-title">Happy Students</div>
+    <div class="mini-track">
+      
+      <div class="mini-card">
+        "Private sm kak Mila enak bgt, berasa curhat sm temen tp dpt ilmunya daging semua. Grogi aku berkurang jauh!"
+        <div class="mini-name">Nona S***h</div>
+      </div>
+      <div class="mini-card">
+        "60 menit yang sangat insightful. Suka banget cara feedbacknya kak mila, jujur tapi gak bikin down."
+        <div class="mini-name">Nona D***y</div>
+      </div>
+      <div class="mini-card">
+        "Akhirnya nemu mentor yang pas. Diajarin teknik pernafasan jg biar ga ngos-ngosan pas ngomong panjang."
+        <div class="mini-name">Nona F***a</div>
+      </div>
+      <div class="mini-card">
+        "Worth every penny! Materi opening closingnya kepake banget buat presentasi kantor."
+        <div class="mini-name">Nona R***a</div>
+      </div>
+
+      <div class="mini-card">
+        "Private sm kak Mila enak bgt, berasa curhat sm temen tp dpt ilmunya daging semua. Grogi aku berkurang jauh!"
+        <div class="mini-name">Nona S***h</div>
+      </div>
+      <div class="mini-card">
+        "60 menit yang sangat insightful. Suka banget cara feedbacknya kak mila, jujur tapi gak bikin down."
+        <div class="mini-name">Nona D***y</div>
+      </div>
+      <div class="mini-card">
+        "Akhirnya nemu mentor yang pas. Diajarin teknik pernafasan jg biar ga ngos-ngosan pas ngomong panjang."
+        <div class="mini-name">Nona F***a</div>
+      </div>
+       <div class="mini-card">
+        "Worth every penny! Materi opening closingnya kepake banget buat presentasi kantor."
+        <div class="mini-name">Nona R***a</div>
+      </div>
+
+    </div>
+    <div style="text-align:center; font-size:9px; color:#aaa; margin-top:5px;">(Tap to pause)</div>
+  </div>
+
+  <div class="sticky-note">
+    <div class="pin"></div>
+    <div class="note-title">⚠️ Catatan Penting:</div>
+    <div class="note-body">
+      Biar durasi <strong>60 menit</strong> ini bener-bener <em>powerful</em> dan daging semua, tolong siapin pertanyaan atau materi Nona sejak dini ya! Jadi pas Zoom mulai, kita bisa langsung gass diskusi. xixi 🤭
+    </div>
+  </div>
+
+  <div class="footer-simple">
+    Let's talk soon,<br>Nona!
+  </div>
+
+</div>
+
+</body>
+</html>
